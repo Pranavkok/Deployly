@@ -20,7 +20,7 @@ export default function DeployPage({
   useEffect(() => {
     const poll = setInterval(async () => {
       try {
-        const res = await fetch(`http://localhost:9000/status/${projectId}`);
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:9000"}/status/${projectId}`);
         const { status } = await res.json();
         if (status === "done") {
           setStatus("done");
@@ -33,7 +33,7 @@ export default function DeployPage({
   }, [projectId]);
 
   useEffect(() => {
-    const socket = io("http://localhost:9002");
+    const socket = io(process.env.NEXT_PUBLIC_SOCKET_URL || "http://localhost:9002");
 
     socket.on("connect", () => {
       setStatus("building");
