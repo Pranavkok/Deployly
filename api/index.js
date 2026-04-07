@@ -118,7 +118,7 @@ app.post('/project', async (req, res) => {
         status: 'queued',
         data: {
             projectSlug,
-            url: `http://${projectSlug}.localhost:8000`
+            url: `http://${projectSlug}.${process.env.PROXY_HOST || 'localhost'}:8000`
         }
     })
 })

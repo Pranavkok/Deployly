@@ -71,7 +71,8 @@ export default function DeployPage({
     logsEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [logs]);
 
-  const projectURL = `http://${projectId}.localhost:8000`;
+  const proxyHost = process.env.NEXT_PUBLIC_PROXY_HOST || 'localhost';
+  const projectURL = `http://${projectId}.${proxyHost}:8000`;
 
   return (
     <div className="min-h-screen bg-black text-white">
@@ -249,7 +250,7 @@ export default function DeployPage({
               <div className="bg-black/50 rounded-xl border border-white/[0.06] p-4 mb-8 font-mono text-sm">
                 <span className="text-white/20">http://</span>
                 <span className="text-violet-400 font-bold">{projectId}</span>
-                <span className="text-white/20">.localhost:8000</span>
+                <span className="text-white/20">.{proxyHost}:8000</span>
               </div>
 
               {/* Actions */}
